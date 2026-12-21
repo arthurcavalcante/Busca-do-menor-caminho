@@ -1,0 +1,4 @@
+# Instala o projeto em modo editável e o ambiente Jupyter.
+# Execute a partir da pasta que contém pyproject.toml.
+-e .[notebook]
+
