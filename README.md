@@ -1,51 +1,114 @@
-# Busca de menor caminho
+# 🧭 Busca de Menor Caminho | BFS & A*
 
-Projeto em Python para visualizar e comparar a **busca em largura (BFS)** e o **A\*** em uma grade com obstáculos. A interface interativa usa `ipywidgets` no Jupyter, e os algoritmos também podem ser utilizados diretamente em scripts Python.
+<div align="center">
 
-## Funcionalidades
+![Python 3.10 ou superior](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![JupyterLab 4](https://img.shields.io/badge/JupyterLab-4.x-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
+![ipywidgets 8](https://img.shields.io/badge/ipywidgets-8.x-7B2CBF?style=for-the-badge)
+![Algoritmos BFS e A estrela](https://img.shields.io/badge/Algoritmos-BFS_%26_A%2A-15803D?style=for-the-badge)
 
-- Seleção do início, do destino e dos obstáculos por cliques na grade.
-- Busca com BFS em quatro direções e com A* com ou sem diagonais.
-- Destaque das posições visitadas e do caminho encontrado.
-- Exibição do número de passos, do custo do caminho e das posições expandidas.
-- Edição do mapa após uma busca, limpeza do resultado e reinício da grade.
-- Algoritmos independentes da interface, exemplos de uso e testes automatizados.
+### 🗺️ Explore algoritmos de busca em uma grade interativa com Python e Jupyter.
 
-## Organização do projeto
+**Defina o início, escolha o destino, adicione obstáculos e descubra o caminho.**
 
-| Caminho | Responsabilidade |
+[Sobre](#sobre) · [Demonstração](#demonstracao) · [Como executar](#executar) · [Algoritmos](#algoritmos) · [Testes](#testes)
+
+</div>
+
+---
+
+<a name="sobre"></a>
+
+## 📖 Sobre o projeto
+
+O **Busca de Menor Caminho** é um projeto educacional em Python para visualizar e comparar a **busca em largura (BFS)** e o **A\*** em uma grade com obstáculos.
+
+A interface utiliza **ipywidgets** no **Jupyter** para transformar conceitos de grafos e estruturas de dados em uma experiência interativa. Os algoritmos também podem ser importados e executados em scripts, sem depender da interface gráfica.
+
+### 🎯 Objetivos
+
+- Compreender como BFS e A* exploram um espaço de busca.
+- Trabalhar com filas, filas de prioridade, conjuntos e predecessores.
+- Observar a influência de obstáculos, heurísticas e movimentos diagonais.
+- Comparar caminhos, custos e quantidade de posições expandidas.
+- Praticar organização de código, validação de entradas e testes automatizados.
+
+---
+
+<a name="demonstracao"></a>
+
+## 🖥️ Demonstração
+
+<div align="center">
+
+<img width="1100" src="docs/images/comparacao-buscas.png" alt="BFS e A* sem diagonais na mesma grade: ambos encontram um caminho de 14 passos, com 77 e 36 posições expandidas, respectivamente.">
+
+</div>
+
+A figura é uma **visualização estática de resultados calculados pelo código do projeto**. Neste mapa, os dois algoritmos usam quatro direções, com o mesmo início, destino e obstáculos.
+
+| Algoritmo | Passos | Custo | Posições expandidas |
+| --- | ---: | ---: | ---: |
+| BFS | 14 | 14 | 77 |
+| A* sem diagonais | 14 | 14 | 36 |
+
+Esses valores descrevem somente o mapa apresentado. A quantidade de expansões varia conforme o cenário e não representa, sozinha, uma medida de tempo de execução.
+
+**Experimente a interface:** abra o [notebook de demonstração](examples/demo.ipynb) seguindo as instruções de instalação. Os cliques e as novas buscas funcionam em uma sessão Jupyter; a visualização do notebook no GitHub é estática.
+
+---
+
+## ✨ Funcionalidades
+
+| Recurso | Descrição |
 | --- | --- |
-| `busca_menor_caminho/__init__.py` | Exporta `bfs`, `BFS` e `a_star`. |
-| `busca_menor_caminho/algorithms/bfs.py` | Implementa a busca em largura. |
-| `busca_menor_caminho/algorithms/a_star.py` | Implementa a busca A*. |
-| `busca_menor_caminho/algorithms/common.py` | Reúne movimentos, validações e reconstrução do caminho. |
-| `busca_menor_caminho/algorithms/__init__.py` | Organiza os imports dos algoritmos. |
-| `busca_menor_caminho/colors.py` | Define as cores utilizadas na interface. |
-| `busca_menor_caminho/interface.py` | Monta a grade e gerencia a seleção das células. |
-| `busca_menor_caminho/path_finder.py` | Conecta os botões, os algoritmos e a visualização dos resultados. |
-| `examples/demo.ipynb` | Demonstração interativa para o Jupyter. |
-| `examples/terminal.py` | Exemplo de execução sem interface gráfica. |
-| `examples/__init__.py` | Permite executar os exemplos como módulos Python. |
-| `tests/test_algorithms.py` | Verifica os caminhos, os custos e a validação das entradas. |
-| `tests/test_interface.py` | Verifica as interações e o estado da grade. |
-| `pyproject.toml` | Define o pacote, a versão mínima do Python e as dependências opcionais. |
-| `requirements.txt` | Atalho para instalar o projeto com o ambiente de notebook. |
-| `.gitignore` | Evita versionar ambientes virtuais, caches e arquivos temporários. |
+| 🗺️ **Grade configurável** | Escolha a quantidade de linhas e colunas ao criar a interface. |
+| 📍 **Seleção dos extremos** | Defina início e destino por cliques em células distintas. |
+| 🧱 **Obstáculos editáveis** | Adicione ou remova obstáculos clicando na grade. |
+| 🔎 **Busca em largura** | Encontre o menor número de passos com movimentos em quatro direções. |
+| ⭐ **Busca A\*** | Explore caminhos usando o custo acumulado e uma heurística. |
+| ↗️ **Diagonais opcionais** | Habilite ou desabilite movimentos diagonais somente no A*. |
+| 🎨 **Resultado visual** | Identifique início, destino, obstáculos, caminho e posições visitadas por cores. |
+| 📊 **Métricas da busca** | Consulte passos, custo total e quantidade de posições expandidas. |
+| 🧹 **Limpeza e reinício** | Limpe apenas o resultado ou apague todas as seleções. |
+| 🧪 **Testes automatizados** | Verifique algoritmos, entradas inválidas e comportamento dos controles. |
 
-## Requisitos
+---
 
-- Python **3.10 ou superior**.
-- `pip` para instalar o projeto.
-- JupyterLab e `ipywidgets` para utilizar a interface; a instalação abaixo inclui esses pacotes.
-- Git e uma conta no GitHub, caso queira enviar o projeto para um repositório.
+## 🛠️ Tecnologias utilizadas
 
-O núcleo dos algoritmos utiliza apenas a biblioteca padrão do Python. O NumPy não é necessário.
+| Tecnologia | Utilização |
+| --- | --- |
+| 🐍 **Python 3.10+** | Implementação dos algoritmos e organização do pacote. |
+| 📓 **JupyterLab** | Ambiente para executar o notebook interativo. |
+| 🎛️ **ipywidgets** | Grade, botões, opção de diagonais e mensagens. |
+| 🖥️ **IPython** | Exibição dos widgets na saída do notebook. |
+| 📦 **collections.deque** | Fila utilizada pela BFS. |
+| ⚙️ **heapq** | Fila de prioridade utilizada pelo A*. |
+| ✅ **unittest** | Testes dos algoritmos e da interface. |
 
-## Instalação
+O núcleo de busca utiliza somente a **biblioteca padrão do Python**. As dependências de notebook são opcionais; NumPy não é necessário para executar o projeto.
 
-Extraia ou clone o projeto e abra um terminal na pasta que contém este README.
+---
 
-### 1. Crie um ambiente virtual
+<a name="executar"></a>
+
+## 🚀 Como executar
+
+### 1. Obtenha o projeto
+
+Extraia o ZIP e abra um terminal na pasta do projeto. Se ele já estiver no GitHub, você também pode clonar um repositório ao qual tenha acesso:
+
+```bash
+git clone https://github.com/SEU_USUARIO/busca-menor-caminho.git
+cd busca-menor-caminho
+```
+
+Substitua `SEU_USUARIO` pelo usuário ou organização que hospeda o repositório.
+
+### 2. Crie um ambiente virtual
+
+Com **Python 3.10 ou superior**, execute:
 
 ```bash
 python -m venv .venv
@@ -57,37 +120,29 @@ Ative o ambiente no **Windows PowerShell**:
 .\.venv\Scripts\Activate.ps1
 ```
 
-Ou no **Linux/macOS**:
+No **Linux ou macOS**:
 
 ```bash
 source .venv/bin/activate
 ```
 
-### 2. Instale o projeto
+### 3. Instale as dependências
 
-Para utilizar os algoritmos e a interface:
-
-```bash
-python -m pip install -e ".[notebook]"
-```
-
-O arquivo de requisitos oferece o mesmo conjunto de dependências:
+Na pasta que contém `pyproject.toml`, execute:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-Execute **uma** dessas opções. Se precisar somente dos algoritmos, utilize `python -m pip install -e .`.
+Esse comando instala o pacote em modo editável e as dependências da interface. A alternativa equivalente é `python -m pip install -e ".[notebook]"`; escolha apenas uma das duas formas.
 
-## Executando a interface
-
-Na raiz do projeto, com o ambiente virtual ativo, execute:
+### 4. Abra o notebook
 
 ```bash
 jupyter lab examples/demo.ipynb
 ```
 
-Execute as células do notebook para exibir a grade. Também é possível criar um notebook e usar:
+Selecione o kernel do ambiente em que o projeto foi instalado e execute as células. Para criar outra grade em um notebook:
 
 ```python
 from busca_menor_caminho.path_finder import PathFinder
@@ -96,57 +151,105 @@ path_finder = PathFinder(shape=(10, 10))
 path_finder.start()
 ```
 
-O argumento `shape` corresponde a `(número_de_linhas, número_de_colunas)`.
+`shape` recebe uma tupla `(linhas, colunas)`. Por exemplo, `shape=(8, 12)` cria uma grade com 8 linhas e 12 colunas.
 
-### Como montar e pesquisar o mapa
+### 💻 Executar somente pelo terminal
 
-1. Clique em uma célula para definir o **início**, identificado por `I`.
-2. Clique em outra célula para definir o **destino**, identificado por `F`.
-3. Clique nas demais células para adicionar obstáculos. Clique novamente para removê-los.
-4. Escolha se o A* poderá utilizar diagonais e execute uma das buscas.
-5. Observe o caminho, as posições visitadas e as informações do resultado.
+Para usar apenas os algoritmos, instale o pacote com `python -m pip install -e .`. Depois, a partir da raiz do projeto:
 
-Cliques no início e no destino preservam essas posições. Para escolher outros extremos, reinicie o mapa. A grade permanece editável após a busca; uma alteração remove o resultado anterior antes de atualizar o mapa.
+```bash
+python -m examples.terminal
+```
+
+Esse exemplo executa BFS, A* sem diagonais e A* com diagonais, exibindo os resultados no terminal.
+
+---
+
+## 🎮 Como utilizar a interface
+
+1. Clique em uma célula para definir o **início**, marcado com `I`.
+2. Clique em outra célula para definir o **destino**, marcado com `F`.
+3. Clique nas demais células para adicionar obstáculos; clique novamente para removê-los.
+4. Escolha a opção de diagonais e execute **Buscar com BFS** ou **Buscar com A\***.
+5. Observe o caminho, as posições expandidas e as métricas abaixo da grade.
 
 | Controle | Ação |
 | --- | --- |
-| **Buscar com A*** | Executa o A* com a opção de diagonais selecionada. |
-| **Buscar com BFS** | Executa a busca em largura em quatro direções. |
-| **Permitir diagonais no A*** | Habilita ou desabilita diagonais somente para o A*. |
-| **Limpar resultado** | Remove o caminho e os destaques de visita, preservando início, destino e obstáculos. |
-| **Reiniciar mapa** | Apaga todas as seleções e permite definir um novo início. |
+| **Buscar com A\*** | Executa A* com a configuração atual de diagonais. |
+| **Buscar com BFS** | Executa BFS com movimentos em quatro direções. |
+| **Permitir diagonais no A\*** | Habilita ou desabilita diagonais no A*; vem ativado por padrão. |
+| **Limpar resultado** | Remove os destaques da busca e preserva o mapa. |
+| **Reiniciar mapa** | Apaga início, destino e obstáculos para começar novamente. |
 
-### Legenda
+A grade permanece editável após cada busca. Alterar o mapa ou a opção de diagonais limpa o resultado anterior. Cliques nos extremos preservam essas posições; use **Reiniciar mapa** para escolher novos extremos.
+
+### 🎨 Legenda das cores
 
 | Cor | Significado |
 | --- | --- |
-| Verde | Início. |
-| Azul | Destino. |
-| Preto | Obstáculo. |
-| Vermelho | Caminho encontrado, exceto os extremos. |
-| Amarelo | Posição expandida pela busca que não pertence ao caminho destacado. |
+| 🟩 **Verde** | Início do caminho, identificado por `I`. |
+| 🟦 **Azul** | Destino, identificado por `F`. |
+| ⬛ **Preto** | Obstáculo, identificado por `#`. |
+| 🟥 **Vermelho** | Caminho encontrado, preservando as cores dos extremos. |
+| 🟨 **Amarelo** | Posição expandida fora do caminho destacado e dos extremos. |
 
-A visualização do notebook no GitHub é estática. Para clicar nos botões e executar novas buscas, abra o notebook em uma sessão do Jupyter. Se aparecer apenas uma representação textual dos widgets, confira a [documentação de instalação do ipywidgets](https://ipywidgets.readthedocs.io/en/stable/user_install.html) e o ambiente do kernel selecionado.
+---
 
-## Como os algoritmos funcionam
+<a name="algoritmos"></a>
 
-| Algoritmo | Movimentos | Custo de cada movimento | Critério do menor caminho |
+## 🧠 Como os algoritmos funcionam
+
+| Característica | BFS | A* sem diagonais | A* com diagonais |
 | --- | --- | --- | --- |
-| BFS | Cima, baixo, esquerda e direita. | `1` | Menor número de passos. |
-| A* sem diagonais | As mesmas quatro direções. | `1` | Menor custo acumulado. |
-| A* com diagonais | Quatro direções e quatro diagonais. | `1` nas direções ortogonais e `1.4` nas diagonais. | Menor custo acumulado. |
+| Movimentos | 4 direções | 4 direções | 8 direções |
+| Custo ortogonal | `1` | `1` | `1` |
+| Custo diagonal | Não utiliza | Não utiliza | `1.4` |
+| Estrutura principal | Fila FIFO com `deque` | Fila de prioridade com `heapq` | Fila de prioridade com `heapq` |
+| Heurística | Não utiliza | Manhattan | Octil |
+| Objetivo | Menor número de passos | Menor custo acumulado | Menor custo acumulado |
 
-A BFS utiliza uma fila `deque`. O A* utiliza uma fila de prioridade `heapq` e seleciona posições pelo custo já percorrido somado à estimativa até o destino.
+A **BFS** explora a grade por camadas. Como todos os seus movimentos têm o mesmo custo, o menor número de passos também corresponde ao menor custo.
 
-Sem diagonais, o A* usa a distância de Manhattan: `dy + dx`. Com diagonais, usa a distância octil: `max(dy, dx) + 0.4 * min(dy, dx)`, em que `dy` e `dx` são as diferenças absolutas entre a posição atual e o destino. Essa estimativa acompanha o custo diagonal de `1.4`; a distância de Manhattan poderia superestimar o custo nesse caso.
+O **A\*** prioriza posições usando `f(n) = g(n) + h(n)`: `g(n)` é o custo já percorrido e `h(n)` estima o custo restante até o destino.
 
-Para comparar BFS e A* sobre os mesmos movimentos, **desabilite as diagonais do A***. Com diagonais habilitadas, os algoritmos pesquisam possibilidades diferentes. O número de passos também pode ser diferente do custo total do caminho.
+Sendo `dy` e `dx` as diferenças absolutas de linha e coluna até o destino:
 
-### Regra das diagonais
+- **Sem diagonais:** `h = dy + dx` — distância de Manhattan.
+- **Com diagonais:** `h = max(dy, dx) + 0.4 * min(dy, dx)` — distância octil, ajustada ao custo diagonal de `1.4`.
 
-Como no código original, uma diagonal é permitida quando sua célula de destino está livre e dentro da grade. As duas células ortogonais adjacentes não são verificadas. Portanto, o caminho pode passar entre os cantos de dois obstáculos. Essa é uma regra da grade deste projeto; não representa a movimentação de um objeto físico com largura.
+**Para comparar os algoritmos com os mesmos movimentos, desabilite as diagonais do A\*.** Com diagonais habilitadas, o conjunto de caminhos possíveis muda, e a quantidade de passos pode ser diferente do custo total.
 
-## Usando os algoritmos em Python
+### ↗️ Regra das diagonais
+
+Uma diagonal é permitida quando a célula de destino está livre e dentro da grade. As duas células ortogonais adjacentes não são verificadas, portanto o caminho pode passar entre os cantos de obstáculos. Essa regra preserva o comportamento do código original e descreve uma grade abstrata, sem considerar a largura de um objeto físico.
+
+---
+
+## 🧩 Organização da busca
+
+```mermaid
+flowchart TD
+    A["Grade e controles no Jupyter"] --> B["PathFinder"]
+    B --> C{"Início e destino definidos?"}
+    C -->|Não| D["Orientar a seleção"]
+    C -->|Sim| E{"Algoritmo escolhido"}
+    E -->|BFS| F["Busca por camadas"]
+    E -->|A*| G["Busca com heurística"]
+    F --> H{"Caminho encontrado?"}
+    G --> H
+    H -->|Sim| I["Exibir caminho, custo e expansões"]
+    H -->|Não| J["Exibir ausência de solução"]
+    I --> K["Editar ou reiniciar a grade"]
+    J --> K
+    D --> A
+    K --> A
+```
+
+Os algoritmos compartilham validações, movimentos e reconstrução do caminho. A interface cuida da seleção e da apresentação; o núcleo de busca pode ser reutilizado em outros programas.
+
+---
+
+## 🐍 Usando os algoritmos em Python
 
 ```python
 from busca_menor_caminho import a_star, bfs
@@ -165,37 +268,113 @@ print("Caminho A*:", caminho_a_star)
 print("Posições expandidas pelo A*:", len(visitados_a_star))
 ```
 
-As posições são tuplas `(linha, coluna)`, com índices iniciando em zero. Os dois últimos argumentos obrigatórios, `max_y` e `max_x`, representam a quantidade de linhas e colunas. `obstacles` aceita um iterável de posições, como lista, conjunto ou gerador. No A*, `allow_diagonal=True` é o padrão; passe `allow_diagonal=False` para restringir os movimentos às quatro direções.
+### 📥 Entradas
 
-Ambas as funções retornam `(path, visited_positions)`:
+| Parâmetro | Descrição |
+| --- | --- |
+| `start_pos` | Tupla `(linha, coluna)` da posição inicial. |
+| `goal_pos` | Tupla `(linha, coluna)` do destino. |
+| `obstacles` | Iterável de posições bloqueadas: lista, conjunto ou gerador. |
+| `max_y` | Quantidade de linhas da grade. |
+| `max_x` | Quantidade de colunas da grade. |
+| `allow_diagonal` | Opção exclusiva do A*, passada pelo nome; o padrão é `True`. |
 
-- `path` é uma lista ordenada que **inclui o início e o destino**. Sem caminho, retorna `[]`. Se início e destino forem iguais, retorna `[inicio]`.
-- `visited_positions` é um conjunto das posições **expandidas**, cujos vizinhos foram examinados. O destino não é expandido; quando início e destino são iguais, o conjunto é vazio.
-- Dimensões inválidas, coordenadas inválidas ou extremos sobre obstáculos geram `ValueError`.
+As coordenadas começam em **zero**. Dimensões devem ser inteiros positivos, posições devem estar dentro da grade e os extremos precisam estar livres. Entradas inválidas geram `ValueError`.
 
-O nome `BFS` continua disponível como alias de `bfs`. A inclusão do destino em `path` é uma mudança em relação ao código original; a interface já considera esse formato ao preservar as cores dos extremos.
+### 📤 Retorno
 
-### Exemplo no terminal
+As duas funções retornam `(path, visited_positions)`:
+
+- `path` é a lista ordenada do caminho, **incluindo início e destino**.
+- Se não existir caminho, `path` será `[]`.
+- Se início e destino forem iguais, `path` será `[inicio]` e o conjunto de visitados será vazio.
+- `visited_positions` contém as posições **expandidas**, cujos vizinhos foram examinados; o destino não é expandido.
+
+`BFS` continua disponível como alias de `bfs`. A inclusão do destino no caminho é uma mudança em relação ao código inicial.
+
+---
+
+## 📂 Estrutura do projeto
+
+| Caminho | Responsabilidade |
+| --- | --- |
+| [`busca_menor_caminho/__init__.py`](busca_menor_caminho/__init__.py) | API pública: `bfs`, `BFS` e `a_star`. |
+| [`algorithms/bfs.py`](busca_menor_caminho/algorithms/bfs.py) | Busca em largura. |
+| [`algorithms/a_star.py`](busca_menor_caminho/algorithms/a_star.py) | Busca A*. |
+| [`algorithms/common.py`](busca_menor_caminho/algorithms/common.py) | Tipos, movimentos, validações e reconstrução do caminho. |
+| [`algorithms/__init__.py`](busca_menor_caminho/algorithms/__init__.py) | Exportação dos algoritmos. |
+| [`colors.py`](busca_menor_caminho/colors.py) | Cores da interface. |
+| [`interface.py`](busca_menor_caminho/interface.py) | Grade e seleção de posições. |
+| [`path_finder.py`](busca_menor_caminho/path_finder.py) | Controles e apresentação dos resultados. |
+| [`examples/`](examples/) | Notebook interativo e exemplo de terminal. |
+| [`tests/`](tests/) | Testes dos algoritmos e dos controles. |
+| [`docs/images/`](docs/images/) | Imagem de demonstração utilizada nesta documentação. |
+| [`pyproject.toml`](pyproject.toml) | Configuração do pacote e dependências opcionais. |
+| [`requirements.txt`](requirements.txt) | Instalação do pacote com o ambiente Jupyter. |
+| [`.gitignore`](.gitignore) | Exclusão de ambientes locais e arquivos temporários do Git. |
+
+---
+
+<a name="testes"></a>
+
+## 🧪 Testes
 
 Execute a partir da raiz do projeto:
-
-```bash
-python -m examples.terminal
-```
-
-Esse exemplo utiliza os algoritmos sem abrir o Jupyter.
-
-## Testes
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-A suíte verifica resultados, obstáculos, casos sem caminho, entradas inválidas e custos ótimos do A* com uma referência independente de Dijkstra. Os testes da interface verificam o comportamento dos controles e são ignorados se `ipywidgets` não estiver instalado. Instale a opção `.[notebook]` para executar também esses testes.
+| Grupo | Quantidade | O que verifica |
+| --- | ---: | --- |
+| Algoritmos | 17 testes | Caminhos, obstáculos, custos, casos sem solução, validação e comparação com Dijkstra. |
+| Interface | 9 testes | Seleção, botões de busca, edição, limpeza, reinício e opção de diagonais. |
 
-## Enviando para o GitHub
+A referência independente de Dijkstra compara os custos em todas as **128 configurações de obstáculos de uma grade 3 × 3** com extremos fixos, além de **40 mapas 5 × 5** com semente fixa.
 
-Crie no GitHub um repositório vazio chamado `busca-menor-caminho`, sem inicializá-lo com README ou outros arquivos. Depois, na pasta deste projeto, execute:
+Os testes da interface são ignorados quando `ipywidgets` não está instalado. Instale a opção `.[notebook]` para executar os dois grupos.
+
+---
+
+## 💡 Solução de problemas
+
+| Situação | Como verificar |
+| --- | --- |
+| `ModuleNotFoundError: busca_menor_caminho` | Instale o projeto a partir da raiz e use o mesmo ambiente no terminal e no kernel. |
+| Aparece texto como `VBox(...)` em vez da grade | Confira a instalação de `ipywidgets`, reinicie o kernel e execute novamente a célula. |
+| Os botões não respondem na página do GitHub | Abra o notebook em uma sessão Jupyter para executar a interface. |
+| A busca pede início e destino | Selecione duas células distintas antes de executar o algoritmo. |
+| BFS e A* apresentam caminhos diferentes | Desabilite diagonais para comparar as mesmas regras. Empates podem produzir caminhos diferentes com o mesmo custo. |
+
+Veja também a [documentação de instalação do ipywidgets](https://ipywidgets.readthedocs.io/en/stable/user_install.html).
+
+---
+
+## 📈 Status e próximos passos
+
+**Status:** funcional, com algoritmos, interface interativa, exemplos e testes implementados.
+
+Possibilidades para versões futuras:
+
+- [ ] Animar a expansão das posições passo a passo.
+- [ ] Salvar e carregar mapas.
+- [ ] Adicionar Dijkstra como opção na interface.
+- [ ] Permitir escolher se diagonais podem atravessar cantos de obstáculos.
+- [ ] Acrescentar terrenos com custos diferentes aos algoritmos compatíveis.
+- [ ] Medir o tempo de execução em cenários de comparação definidos.
+
+### 📚 Conceitos praticados
+
+Representação de grafos em grades, busca em largura, busca heurística, filas FIFO, filas de prioridade, reconstrução por predecessores, separação de responsabilidades e testes de comportamento.
+
+---
+
+## 🐙 Guardando o projeto no GitHub
+
+<details>
+<summary><strong>Comandos para um repositório novo e vazio</strong></summary>
+
+Crie um repositório chamado `busca-menor-caminho`, escolha a visibilidade desejada e deixe a inicialização com README desmarcada. Para uma pasta que ainda não possui configuração Git:
 
 ```bash
 git init -b main
@@ -205,21 +384,39 @@ git remote add origin https://github.com/SEU_USUARIO/busca-menor-caminho.git
 git push -u origin main
 ```
 
-Substitua `SEU_USUARIO` pelo seu usuário do GitHub e utilize a URL do repositório criado. Esses comandos pressupõem uma pasta ainda sem repositório Git configurado. O arquivo `.gitignore` mantém o ambiente virtual e os caches fora do versionamento.
+Substitua `SEU_USUARIO` pela identificação correta e confirme a URL do repositório. Envie também a pasta `docs/images/` para que a demonstração apareça nesta página.
 
-## Melhorias em relação ao código inicial
+</details>
 
-- Separação entre algoritmos, interface, configuração e exemplos.
-- Remoção de imports não utilizados, incluindo NumPy.
-- Uso de `deque` na BFS e de `heapq` no A*.
-- Reconstrução do caminho a partir dos predecessores, sem copiar todo o percurso a cada expansão.
-- Correção da heurística do A* para movimentos diagonais.
-- Validação das entradas, mensagens na interface e possibilidade de continuar editando o mapa.
-- Retorno consistente do caminho, incluindo os dois extremos.
+---
 
-## Referências
+## 🤝 Colaboração
 
-- [Instalação e funcionamento dos widgets no Jupyter](https://ipywidgets.readthedocs.io/en/stable/user_install.html).
-- [Filas com `collections.deque`](https://docs.python.org/3/library/collections.html#collections.deque).
-- [Filas de prioridade com `heapq`](https://docs.python.org/3/library/heapq.html).
-- [Configuração de projetos com `pyproject.toml`](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/).
+Se você tem acesso ao repositório, pode propor melhorias descrevendo o problema, criando uma branch e abrindo um pull request. Ao alterar o comportamento de uma busca, verifique os testes e atualize os exemplos e a documentação relacionados.
+
+---
+
+## 📚 Referências
+
+- [Python — `collections.deque`](https://docs.python.org/3/library/collections.html#collections.deque).
+- [Python — `heapq`](https://docs.python.org/3/library/heapq.html).
+- [Jupyter — instalação do ipywidgets](https://ipywidgets.readthedocs.io/en/stable/user_install.html).
+- [Python Packaging — configuração do `pyproject.toml`](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/).
+
+---
+
+## 👨‍💻 Autor
+
+**Arthur Cavalcante**
+
+Projeto de estudo de algoritmos de busca e visualização interativa com Python.
+
+---
+
+<div align="center">
+
+### 🧭 Cada caminho encontrado começa com uma boa busca.
+
+**🐍 Python · 📓 Jupyter · 🔎 BFS · ⭐ A\***
+
+</div>
